@@ -1,0 +1,96 @@
+schema = "animus.plugin.v1"
+name = "animus-subject-azure-devops"
+version = "0.1.0"
+plugin_kind = "subject_backend"
+description = "Azure DevOps work items subject backend plugin for Animus"
+protocol = "stdio"
+
+[binary]
+default = "animus-subject-azure-devops"
+
+[capabilities]
+streaming = false
+progress = false
+cancellation = false
+methods = [
+  "subject/list",
+  "subject/get",
+  "subject/schema",
+  "subject/create",
+  "subject/update",
+  "subject/status",
+  "azure_devops.work_item/list",
+  "azure_devops.work_item/get",
+  "azure_devops.work_item/schema",
+  "azure_devops.work_item/create",
+  "azure_devops.work_item/update",
+  "azure_devops.work_item/status",
+  "health/check",
+]
+subject_kinds = ["azure_devops.work_item"]
+
+[[env]]
+key = "AZURE_DEVOPS_ORG"
+description = "Azure DevOps organization. AZURE_DEVOPS_ORGANIZATION is accepted as an alias."
+required = true
+
+[[env]]
+key = "AZURE_DEVOPS_PROJECT"
+description = "Azure DevOps project name or id."
+required = true
+
+[[env]]
+key = "AZURE_DEVOPS_PAT"
+description = "Azure DevOps personal access token. AZURE_DEVOPS_TOKEN is accepted as an alias."
+required = true
+sensitive = true
+
+[[env]]
+key = "AZURE_DEVOPS_BASE_URL"
+description = "Azure DevOps base URL. Defaults to 'https://dev.azure.com'."
+required = false
+
+[[env]]
+key = "AZURE_DEVOPS_API_VERSION"
+description = "Azure DevOps REST API version. Defaults to '7.1'."
+required = false
+
+[[env]]
+key = "AZURE_DEVOPS_WORK_ITEM_TYPE"
+description = "Work item type for create calls. Defaults to 'Task'."
+required = false
+
+[[env]]
+key = "AZURE_DEVOPS_AREA_PATH"
+description = "Default area path for create calls."
+required = false
+
+[[env]]
+key = "AZURE_DEVOPS_ITERATION_PATH"
+description = "Default iteration path for create calls."
+required = false
+
+[[env]]
+key = "AZURE_DEVOPS_READY_STATE"
+description = "Native state for Animus ready."
+required = false
+
+[[env]]
+key = "AZURE_DEVOPS_IN_PROGRESS_STATE"
+description = "Native state for Animus in-progress."
+required = false
+
+[[env]]
+key = "AZURE_DEVOPS_BLOCKED_STATE"
+description = "Native state for Animus blocked."
+required = false
+
+[[env]]
+key = "AZURE_DEVOPS_DONE_STATE"
+description = "Native state for Animus done."
+required = false
+
+[[env]]
+key = "AZURE_DEVOPS_CANCELLED_STATE"
+description = "Native state for Animus cancelled."
+required = false
